@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manoj&apos;s Portfolio</title>
+  <meta name="description"
+    content="Manoj H N Portfolio: full-stack web applications, REST APIs, CI/CD DevSecOps pipelines, and AI/ML projects.">
+  <meta name="author" content="Manoj H N">
+  <meta property="og:title" content="Manoj&apos;s Portfolio">
+  <meta property="og:description"
+    content="Software Developer focused on full-stack web applications, cloud automation, and applied AI/ML projects.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="images/icon/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Slow-Network Entrance Curtain (hidden on fast connections) -->
+  <div id="loading-screen" class="loading-hidden" aria-hidden="true">
+    <div class="loading-content">
+      <h1 id="loader-name"></h1>
+      <div class="loader-progress-wrap">
+        <div class="loader-progress-track">
+          <div class="loader-progress-fill" id="loader-progress-fill"></div>
+        </div>
+        <span class="loader-percent" id="loader-percent">0%</span>
+      </div>
+      <p id="loader-role"></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('loading-screen');
+      if (!el) return;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { el.style.display = 'none'; return; }
+
+      var nameEl = document.getElementById('loader-name');
+      var roleEl = document.getElementById('loader-role');
+      var fillEl = document.getElementById('loader-progress-fill');
+      var pctEl = document.getElementById('loader-percent');
+      var progress = 0;
+      var progressInterval = null;
+
+      function typeOnce(target, text, speed, done) {
+        if (!target) { if (done) done(); return; }
+        var i = 0;
+        var t = setInterval(function () {
+          i++;
+          target.textContent = text.slice(0, i);
+          if (i >= text.length) {
+            clearInterval(t);
+            if (done) done();
+          }
+        }, speed);
+      }
+
+      function startLoader() {
+        el.classList.remove('loading-hidden');
+        el.classList.add('loading-visible');
+        typeOnce(nameEl, 'MANOJ H N', 55, function () {
+          typeOnce(roleEl, 'Software Developer', 40);
+        });
+        progressInterval = setInterval(function () {
+          if (progress < 88) {
+            progress += Math.max(2, Math.round((90 - progress) * 0.14));
+            if (progress > 88) progress = 88;
+            if (fillEl) fillEl.style.width = progress + '%';
+            if (pctEl) pctEl.textContent = progress + '%';
+          }
+        }, 70);
+      }
+
+      var conn = navigator.connection;
+      var isSlowNet = conn && (conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g');
+      var delay = isSlowNet ? 0 : 300;
+      var timer = setTimeout(function () {
+        if (document.readyState !== 'complete') {
+          startLoader();
+        }
+      }, delay);
+
+      window.addEventListener('load', function () {
+        clearTimeout(timer);
+        if (el.classList.contains('loading-visible')) {
+          if (progressInterval) clearInterval(progressInterval);
+          if (fillEl) fillEl.style.width = '100%';
+          if (pctEl) pctEl.textContent = '100%';
+          setTimeout(function () {
+            el.classList.add('curtain-exit');
+            setTimeout(function () { el.style.display = 'none'; }, 550);
+          }, 350);
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    })();
+  </script>
+
+  <!-- 3D Background Container -->
+  <div id="three-bg" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header-list">
+    <div class="div-list">
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="ul-list" id="primary-nav">
+        <li class="active">
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <a href="#home">Home</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <a href="#about">About</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <a href="#skills">Skills</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+          <a href="#project">Projects</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+          <a href="#experience">Experience</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <a href="#contact">Contact</a>
+        </li>
+      </ul>
+      <!-- Theme Toggle -->
+      <div class="theme-toggle" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle dark/light theme">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        <div class="toggle-ball"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section class="home" id="home">
+    <div class="home-container">
+      <div class="home-section">
+        <div class="info-home">
+          <h1>Hi, I'm <span class="gradient-text">Manoj H N</span></h1>
+
+          <h2 class="typing-container"><span class="typing-text">Software Developer</span><span class="cursor">|</span>
+          </h2>
+
+          <div class="info-p">
+            <p>
+              Focused on full-stack web development, cloud automation, and applied AI/ML, turning practical ideas into
+              clean, tested applications.
+            </p>
+          </div>
+          <div class="info-p2">
+            <p><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Open to Full-Time, Internships &amp; Freelance
+            </p>
+          </div>
+          <div class="btnn">
+            <a href="Resume/M-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-home1">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i> View Resume
+            </a>
+            <a href="#contact" class="btn-home2">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Contact Me
+            </a>
+          </div>
+          <div class="hhr">
+            <hr>
+          </div>
+          <div class="follow">
+            <p class="followw">Connect:</p>
+            <ul>
+              <li><a href="https://github.com/Manoj8541" target="_blank" rel="noopener noreferrer"
+                  aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+              <li><a href="https://www.linkedin.com/in/manoj-hn-906b2737a" target="_blank" rel="noopener noreferrer"
+                  aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+              <li><a href="#" class="email-action" aria-label="Copy email and open mail app"
+                  title="Email &amp; copy address"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <svg class="swe-svg" viewBox="12 12 236 174" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Minimalist open laptop screen -->
+          <rect x="34" y="18" width="192" height="136" rx="12" fill="var(--bg-primary)" stroke="currentColor"
+            stroke-width="2.1" stroke-linejoin="round" />
+
+          <!-- Flowing code strokes inside screen (synced with moving caret) -->
+          <line class="draw-stroke stroke-1" x1="58" y1="50" x2="128" y2="50" stroke="var(--accent-primary)"
+            stroke-width="2.5" stroke-linecap="round" />
+          <line class="draw-stroke stroke-2" x1="58" y1="74" x2="182" y2="74" stroke="currentColor" stroke-width="2.2"
+            stroke-opacity="0.72" stroke-linecap="round" />
+          <line class="draw-stroke stroke-3" x1="74" y1="98" x2="164" y2="98" stroke="currentColor" stroke-width="2.2"
+            stroke-opacity="0.52" stroke-linecap="round" />
+          <line class="draw-stroke stroke-4" x1="58" y1="122" x2="116" y2="122" stroke="var(--accent-primary)"
+            stroke-width="2.2" stroke-opacity="0.85" stroke-linecap="round" />
+          <rect class="screen-caret" x="0" y="0" width="2.8" height="14" rx="1" fill="var(--accent-primary)" />
+
+          <!-- Laptop base & subtle trackpad notch -->
+          <path d="M16 156 H244 L228 175 C224 178, 220 179, 214 179 H46 C40 179, 36 178, 32 175 L16 156 Z"
+            fill="var(--bg-primary)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M110 156 C112 162, 148 162, 150 156" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT & EDUCATION ===== -->
+  <section id="about" class="about-section-clean">
+    <h2 class="section-heading reveal-el">About <span class="gradient-text">Me</span></h2>
+    <hr>
+    <div class="about-free reveal-el">
+      <div class="about-bio">
+        <p>
+          I am a Postgraduate and aspiring software developer interested in building clean web applications and
+          backend
+          services. Most of my hands-on work is with Java, Python, JavaScript, React, Node.js, and Spring Boot.
+        </p>
+        <p>
+          Outside of coursework, I learn by shipping real projects, testing my code carefully, and practicing container
+          deployment and automation with Docker and GitHub Actions.
+        </p>
+      </div>
+      <div class="about-cert-box">
+        <h3 class="about-cert-heading">Certifications</h3>
+        <ul class="about-highlights">
+          <li>Oracle Cloud Infrastructure Foundations</li>
+          <li>MongoDB Student Developer Certification</li>
+          <li>Foundations of Artificial Intelligence</li>
+          <li>AI/ML for Geodata Analytics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-education-block">
+      <h3 class="edu-subheading reveal-el">Education</h3>
+      <div class="education-grid">
+        <div class="timeline-content glass-card reveal-el">
+          <div class="timeline-date">2024 – 2026</div>
+          <h3>Master of Computer Applications (MCA)</h3>
+          <h4>Visvesvaraya Technological University, JNN College of Engineering, Shivamogga</h4>
+          <p class="edu-cgpa">CGPA: 9.38 (88.21%)</p>
+        </div>
+
+        <div class="timeline-content glass-card reveal-el">
+          <div class="timeline-date">2021 – 2024</div>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <h4>Kuvempu University, PES Institute of Advanced Management Studies, Shivamogga</h4>
+          <p class="edu-cgpa">CGPA: 9.13 (86.73%)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="skills-section">
+    <h2 class="section-heading reveal-el">Technical <span class="gradient-text">Skills</span></h2>
+    <hr>
+    <div class="container">
+      <div class="skills-bento" id="skills-track">
+        <div class="skill-group-card glass-card reveal-el">
+          <h3 class="skill-card-heading"><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
+          <div class="skill-chip-grid">
+            <span class="skill-chip"><img src="images/skills/java.svg" alt="" class="skill-logo" loading="lazy">
+              Java</span>
+            <span class="skill-chip"><img src="images/skills/python.svg" alt="" class="skill-logo" loading="lazy">
+              Python</span>
+            <span class="skill-chip"><img src="images/skills/javascript.svg" alt="" class="skill-logo" loading="lazy">
+              JavaScript</span>
+            <span class="skill-chip"><img src="images/skills/typescript.svg" alt="" class="skill-logo" loading="lazy">
+              TypeScript</span>
+            <span class="skill-chip"><img src="images/skills/csharp.svg" alt="" class="skill-logo" loading="lazy">
+              C#</span>
+            <span class="skill-chip"><img src="images/skills/php.svg" alt="" class="skill-logo" loading="lazy">
+              PHP</span>
+            <span class="skill-chip"><img src="images/skills/sql.svg" alt="" class="skill-logo" loading="lazy">
+              SQL</span>
+            <span class="skill-chip"><img src="images/skills/c.svg" alt="" class="skill-logo" loading="lazy"> C</span>
+          </div>
+        </div>
+
+        <div class="skill-group-card glass-card reveal-el">
+          <h3 class="skill-card-heading"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frontend &amp;
+            Backend</h3>
+          <div class="skill-chip-grid">
+            <span class="skill-chip"><img src="images/skills/react.svg" alt="" class="skill-logo" loading="lazy">
+              React</span>
+            <span class="skill-chip"><img src="images/skills/angular.svg" alt="" class="skill-logo" loading="lazy">
+              Angular</span>
+            <span class="skill-chip"><img src="images/skills/html5.svg" alt="" class="skill-logo" loading="lazy">
+              HTML5</span>
+            <span class="skill-chip"><img src="images/skills/css3.svg" alt="" class="skill-logo" loading="lazy">
+              CSS3</span>
+            <span class="skill-chip"><img src="images/skills/tailwindcss.svg" alt="" class="skill-logo" loading="lazy">
+              Tailwind CSS</span>
+            <span class="skill-chip"><img src="images/skills/nodejs.svg" alt="" class="skill-logo" loading="lazy">
+              Node.js</span>
+            <span class="skill-chip"><img src="images/skills/express.svg" alt="" class="skill-logo skill-logo-mono"
+                loading="lazy"> Express</span>
+            <span class="skill-chip"><img src="images/skills/springboot.svg" alt="" class="skill-logo" loading="lazy">
+              Spring Boot</span>
+            <span class="skill-chip"><img src="images/skills/flask.svg" alt="" class="skill-logo skill-logo-mono"
+                loading="lazy"> Flask</span>
+            <span class="skill-chip"><img src="images/skills/restapi.svg" alt="" class="skill-logo" loading="lazy"> REST
+              APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-group-card glass-card reveal-el">
+          <h3 class="skill-card-heading"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud &amp; DevOps</h3>
+          <div class="skill-chip-grid">
+            <span class="skill-chip"><img src="images/skills/docker.svg" alt="" class="skill-logo" loading="lazy">
+              Docker</span>
+            <span class="skill-chip"><img src="images/skills/githubactions.svg" alt="" class="skill-logo"
+                loading="lazy"> GitHub Actions</span>
+            <span class="skill-chip"><img src="images/skills/git.svg" alt="" class="skill-logo" loading="lazy">
+              Git</span>
+            <span class="skill-chip"><img src="images/skills/vercel.svg" alt="" class="skill-logo skill-logo-mono"
+                loading="lazy"> Vercel</span>
+            <span class="skill-chip"><img src="images/skills/codeql-trivy.svg" alt="" class="skill-logo" loading="lazy">
+              CodeQL &amp; Trivy</span>
+          </div>
+        </div>
+
+        <div class="skill-group-card glass-card reveal-el">
+          <h3 class="skill-card-heading"><i class="fa-solid fa-brain" aria-hidden="true"></i> Databases &amp; AI/ML</h3>
+          <div class="skill-chip-grid">
+            <span class="skill-chip"><img src="images/skills/postgresql.svg" alt="" class="skill-logo" loading="lazy">
+              PostgreSQL</span>
+            <span class="skill-chip"><img src="images/skills/mongodb.svg" alt="" class="skill-logo" loading="lazy">
+              MongoDB</span>
+            <span class="skill-chip"><img src="images/skills/scikitlearn.svg" alt="" class="skill-logo" loading="lazy">
+              scikit-learn</span>
+            <span class="skill-chip"><img src="images/skills/tensorflow.svg" alt="" class="skill-logo" loading="lazy">
+              TensorFlow / Keras</span>
+            <span class="skill-chip"><img src="images/skills/pandas.svg" alt="" class="skill-logo" loading="lazy">
+              Pandas</span>
+            <span class="skill-chip"><img src="images/skills/numpy.svg" alt="" class="skill-logo" loading="lazy">
+              NumPy</span>
+            <span class="skill-chip"><img src="images/skills/llm.svg" alt="" class="skill-logo" loading="lazy"> LLM
+              APIs</span>
+          </div>
+        </div>
+      </div>
+      <div class="track-controls reveal-el">
+        <button type="button" class="track-nav-btn" id="skills-prev" aria-label="Scroll skills left">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="track-nav-btn" id="skills-next" aria-label="Scroll skills right">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="project" id="project">
+    <h2 class="section-heading reveal-el">Featured <span class="gradient-text">Work</span></h2>
+    <hr>
+    <div class="projects-container" id="projects-track">
+
+      <div class="project-card glass-card reveal-el">
+        <div class="project-card-img">
+          <img src="images/nicoman.png" alt="Nicoman Tourism booking platform" loading="lazy">
+        </div>
+        <h3>Nicoman Tourism</h3>
+        <p>Andaman booking platform for hotels, ferries, and rentals with user/admin roles, HTTP 409 double-booking
+          checks, 59 automated tests, and a Gemini AI travel chatbot with offline browser fallback.</p>
+        <div class="project-tags">
+          <span>React</span>
+          <span>Node.js</span>
+          <span>Supabase</span>
+        </div>
+        <div class="project-links mt-4">
+          <a href="https://nicoman-tourism.vercel.app" class="btn" target="_blank" rel="noopener noreferrer"><i
+              class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+          <a href="https://github.com/Manoj8541" class="btn" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card glass-card reveal-el">
+        <div class="project-card-img">
+          <img src="images/Timezone.png" alt="Timezone Coordinator meeting scheduler" loading="lazy">
+        </div>
+        <h3>Timezone Coordinator</h3>
+        <p>Cross-timezone scheduler ranking meeting slots by inconvenience to avoid sleep hours, featuring a fairness
+          balancer, .ics calendar export, automated tests, and Vercel deployment.</p>
+        <div class="project-tags">
+          <span>JavaScript</span>
+          <span>HTML5</span>
+          <span>CSS3</span>
+        </div>
+        <div class="project-links mt-4">
+          <a href="https://timezone-coordinator-phi.vercel.app" class="btn" target="_blank" rel="noopener noreferrer"><i
+              class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live
+            Demo</a>
+          <a href="https://github.com/Manoj8541" class="btn" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card glass-card reveal-el">
+        <div class="project-card-img">
+          <img src="images/security.png" alt="Secure Healthcare DevSecOps pipeline" loading="lazy">
+        </div>
+        <h3>Secure Healthcare DevSecOps</h3>
+        <p>Automated CI/CD pipeline running tests, Docker builds, code/secret/image scans with policy gates, Groq LLM
+          security reports, and Spring Security RBAC with audit logging.</p>
+        <div class="project-tags">
+          <span>Spring Boot</span>
+          <span>Docker</span>
+          <span>GitHub Actions</span>
+        </div>
+        <div class="project-links mt-4">
+          <a href="https://github.com/Manoj8541" class="btn" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card glass-card reveal-el">
+        <div class="project-card-img">
+          <img src="images/greenchemistry.png" alt="Green Chemistry Reaction Analytics dashboard" loading="lazy">
+        </div>
+        <h3>Green Chemistry Dashboard</h3>
+        <p>Analytics dashboard parsing Open Reaction Database records to compute 7 sustainability metrics, ANOVA
+          catalyst comparisons, rule-based recommendations, and CSV/PDF/DOCX export.</p>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Streamlit</span>
+          <span>Pandas</span>
+        </div>
+        <div class="project-links mt-4">
+          <a href="https://github.com/Manoj8541" class="btn" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card project-card-more glass-card reveal-el">
+        <div class="project-more-visual">
+          <div class="more-gh-backdrop" aria-hidden="true">
+            <div class="gh-mock-header">
+              <span class="gh-mock-user">Manoj8541</span>
+              <span class="gh-mock-tab">Repositories</span>
+            </div>
+            <div class="gh-mock-list">
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">nicoman-tourism</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-js"></i> React &middot; Node.js &middot;
+                  Supabase</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">secure-healthcare-devsecops</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-java"></i> Spring Boot &middot; Docker &middot;
+                  CI/CD</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">green-chemistry-dashboard</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-py"></i> Python &middot; Streamlit &middot;
+                  Pandas</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">timezone-coordinator</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-ts"></i> JavaScript &middot; HTML5 &middot;
+                  CSS3</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">ml-image-classifier</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-py"></i> Python &middot; TensorFlow &middot;
+                  Gradio</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">spring-rest-starter</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-java"></i> Java &middot; Spring Boot &middot;
+                  PostgreSQL</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">cloud-automation-scripts</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-ts"></i> Docker &middot; Kubernetes &middot;
+                  Shell</span>
+              </div>
+              <div class="gh-mock-item">
+                <div class="gh-mock-row">
+                  <span class="gh-mock-name">portfolio-web</span>
+                  <span class="gh-mock-pill">Public</span>
+                </div>
+                <span class="gh-mock-meta"><i class="gh-dot gh-dot-js"></i> HTML5 &middot; CSS3 &middot;
+                  JavaScript</span>
+              </div>
+            </div>
+          </div>
+          <div class="more-overlay">
+            <div class="more-icon-ring">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </div>
+            <span>@Manoj8541</span>
+          </div>
+        </div>
+        <div class="project-links mt-4">
+          <a href="https://github.com/Manoj8541?tab=repositories" class="btn" target="_blank"
+            rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Visit GitHub Repo to Know
+            More</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="track-controls reveal-el">
+      <button type="button" class="track-nav-btn" id="proj-prev" aria-label="Scroll projects left">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="track-nav-btn" id="proj-next" aria-label="Scroll projects right">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="experience" id="experience">
+    <h2 class="section-heading reveal-el">Work <span class="gradient-text">Journey</span></h2>
+    <hr>
+    <div class="timeline">
+      <div class="timeline-item reveal-el" data-side="left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-card">
+          <div class="timeline-date">Feb 2026 – May 2026</div>
+          <h3>Cloud Computing &amp; DevOps Intern</h3>
+          <h4>Fresher Profile Pvt Ltd</h4>
+          <ul>
+            <li>Built backend REST services using Spring Boot (Java) following SDLC and agile workflows.</li>
+            <li>Automated build, test, and deployment pipelines with GitHub Actions and Jenkins.</li>
+            <li>Packaged and deployed services in Docker and Kubernetes using Shell scripting.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-el" data-side="right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-card">
+          <div class="timeline-date">Mar 2024 – May 2024</div>
+          <h3>Python &amp; Machine Learning Intern</h3>
+          <h4>Cranes Varsity</h4>
+          <ul>
+            <li>Cleaned and structured raw datasets with Python, Pandas, NumPy, and regular expressions.</li>
+            <li>Trained and evaluated Regression and Decision Tree models in scikit-learn using cross-validation.</li>
+            <li>Built deep learning image inference demos using TensorFlow/Keras transfer learning and Gradio.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <h2 class="section-heading reveal-el">Get in <span class="gradient-text">Touch</span></h2>
+    <hr>
+    <div class="contact-content">
+      <div class="contact-card-centered glass-card reveal-el">
+        <div class="contact-card-main">
+          <h3 class="contact-card-heading">Let&apos;s talk</h3>
+          <p class="contact-lead">Available for full-time opportunities, internships, and freelance projects. Reach out
+            directly by email or connect on LinkedIn.</p>
+          <div class="contact-actions-row">
+            <a href="#" id="send-email-btn" class="btn-email-primary email-action"
+              aria-label="Send email and copy address">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              <span>Send Email</span>
+            </a>
+            <button type="button" id="copy-email-btn" class="copy-email-btn" aria-label="Copy email address">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy Email</span>
+            </button>
+            <div class="social-links">
+              <a href="https://github.com/Manoj8541" class="social-link" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/manoj-hn-906b2737a" class="social-link" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card-meta">
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>Shivamogga, Karnataka, India</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+              <span>Full-Time, Internships &amp; Freelance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <h2 class="footer-logo">Manoj <span class="accent-name">H N</span></h2>
+        <div class="footer-social">
+          <a href="https://github.com/Manoj8541" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+              class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/manoj-hn-906b2737a" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" class="email-action" aria-label="Copy email and open mail app" title="Email &amp; copy address"><i
+              class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Manoj. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div id="email-toast" class="email-toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
