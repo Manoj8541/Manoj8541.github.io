@@ -1,11 +1,5 @@
-/* ==========================================
-   MANOJ H N PORTFOLIO — MASTER STYLESHEET
-   Dark/Light Theme • Glassmorphism • 3D Effects
-   ========================================== */
-
-/* ===== CSS CUSTOM PROPERTIES (THEME TOKENS) ===== */
 :root {
-  /* Dark Theme — Deep Espresso (60%) • Dark Clay (20%) • Soft Cream/Sand (15%) • Bright Terracotta (5%) */
+
   --bg-primary: #1C1613;
   --bg-secondary: #261E1A;
   --bg-surface: rgba(245, 239, 230, 0.05);
@@ -62,8 +56,6 @@
   --transition-speed: 0.4s;
 }
 
-/* ===== LIGHT THEME ===== */
-/* Warm Cream (60%) • Warm Sand (20%) • Deep Soil Brown (15%) • Terracotta Orange (5%) */
 [data-theme="light"] {
   --bg-primary: #FAF6F0;
   --bg-secondary: #F3ECE1;
@@ -125,7 +117,6 @@
   background: none;
 }
 
-/* ===== RESET & BASE ===== */
 * {
   margin: 0;
   padding: 0;
@@ -163,9 +154,8 @@ a {
   color: inherit;
 }
 
-/* ===== GRADIENT TEXT ===== */
 .gradient-text {
-  /* Using heading color instead of gradient as requested */
+
   color: var(--text-heading);
 }
 
@@ -179,7 +169,6 @@ a {
   text-align: center;
 }
 
-/* ===== 3D BACKGROUND ===== */
 #three-bg {
   position: fixed;
   top: 0;
@@ -190,7 +179,6 @@ a {
   pointer-events: none;
 }
 
-/* ===== SLOW-NETWORK ENTRANCE CURTAIN ===== */
 #loading-screen {
   position: fixed;
   inset: 0;
@@ -272,7 +260,6 @@ a {
   min-height: 1.2em;
 }
 
-/* ===== THEME TOGGLE ===== */
 .theme-toggle {
   display: flex;
   align-items: center;
@@ -332,7 +319,6 @@ a {
   box-shadow: 0 2px 8px var(--accent-glow);
 }
 
-/* ===== HEADER / NAV ===== */
 header {
   position: fixed;
   top: 0;
@@ -376,7 +362,6 @@ header * {
   right: 20px;
   backdrop-filter: blur(20px);
 }
-
 
 .mobile-menu-toggle span {
   width: 25px;
@@ -447,7 +432,6 @@ header * {
   background: var(--bg-surface-hover);
 }
 
-/* ===== GLASS CARD ===== */
 .glass-card {
   background: var(--bg-glass);
   backdrop-filter: blur(12px);
@@ -462,7 +446,6 @@ header * {
   box-shadow: var(--shadow-glow);
 }
 
-/* ===== HOME ===== */
 .home {
   margin: 180px auto;
   padding: 0 40px;
@@ -513,7 +496,6 @@ header * {
   word-break: break-word;
 }
 
-/* ===== TYPING TEXT ===== */
 .typing-container {
   font-size: 34px;
   font-family: 'Playfair Display', serif;
@@ -662,7 +644,6 @@ hr {
   transform: translateY(-3px);
 }
 
-/* Home Image */
 .home-img-wrapper {
   position: relative;
 }
@@ -691,7 +672,6 @@ hr {
   z-index: 0;
 }
 
-/* ===== ABOUT ===== */
 .about {
   margin: 150px auto;
   padding: 0 40px;
@@ -787,7 +767,6 @@ hr {
   box-shadow: var(--shadow-glow);
 }
 
-/* About Image */
 .about-img-wrapper {
   flex: 0 1 350px;
   max-width: 100%;
@@ -805,7 +784,6 @@ hr {
   object-fit: cover;
 }
 
-/* ===== SKILLS ===== */
 .skills-section {
   margin: 150px auto;
   padding: 0 40px;
@@ -871,7 +849,7 @@ hr {
 }
 
 .skill-highlight {
-  /* Removed specific highlight override so all cards match in dark mode */
+
 }
 
 .skill-items {
@@ -919,7 +897,6 @@ hr {
   transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* ===== EXPERIENCE ===== */
 .experience {
   margin: 150px auto;
   padding: 0 40px;
@@ -943,7 +920,6 @@ hr {
   margin-bottom: 50px;
 }
 
-/* Timeline */
 .timeline {
   position: relative;
   max-width: 900px;
@@ -1101,7 +1077,6 @@ hr {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* ===== PROJECTS ===== */
 .project {
   margin: 150px auto;
   padding: 0 40px;
@@ -1264,7 +1239,6 @@ hr {
   box-shadow: 0 4px 15px var(--accent-glow);
 }
 
-/* ===== SERVICES / CAROUSEL ===== */
 .services {
   margin: 150px auto;
   padding: 0 40px;
@@ -1403,7 +1377,6 @@ hr {
   transform: scale(1.1);
 }
 
-/* ===== CONTACT ===== */
 .contact {
   margin: 150px auto;
   padding: 0 40px;
@@ -1497,7 +1470,6 @@ hr {
   background: linear-gradient(135deg, #405de6, #833ab4, #c13584, #e1306c, #fd1d1d, #fcb045);
 }
 
-/* Direct Contact Card */
 .contact-card-centered {
   width: 100%;
   max-width: 920px;
@@ -1584,7 +1556,6 @@ hr {
   gap: 10px;
 }
 
-/* ===== FOOTER ===== */
 .footer {
   background: var(--footer-glass);
   border-top: 1px solid var(--border-color);
@@ -1682,7 +1653,6 @@ hr {
   }
 }
 
-/* ===== SCROLL REVEAL ANIMATIONS ===== */
 .reveal-el {
   opacity: 0;
   transform: translateY(30px);
@@ -1694,12 +1664,10 @@ hr {
   transform: translateY(0);
 }
 
-/* Stagger delay for children */
 .reveal-el:nth-child(2) { transition-delay: 0.1s; }
 .reveal-el:nth-child(3) { transition-delay: 0.2s; }
 .reveal-el:nth-child(4) { transition-delay: 0.3s; }
 
-/* ===== BACK TO TOP ===== */
 .back-to-top {
   position: fixed;
   bottom: 30px;
@@ -1724,11 +1692,6 @@ hr {
   transform: scale(1.15);
 }
 
-/* ========================================
-   RESPONSIVE DESIGN
-   ======================================== */
-
-/* Large screens */
 @media (min-width: 1440px) {
   .home, .about, .project, .services, .contact, .skills-section, .experience {
     max-width: 1400px;
@@ -1736,7 +1699,6 @@ hr {
   }
 }
 
-/* Medium screens */
 @media (max-width: 1130px) {
   .home, .about {
     margin: 130px auto;
@@ -1754,7 +1716,6 @@ hr {
   .gooey-text-container { height: 50px; }
 }
 
-/* Tablets */
 @media (max-width: 1024px) {
   .home-container, .about-container {
     flex-direction: column;
@@ -1787,7 +1748,6 @@ hr {
   }
 }
 
-/* Tablets / Small laptops */
 @media (max-width: 768px) {
   .mobile-menu-toggle {
     display: flex;
@@ -1938,7 +1898,6 @@ hr {
     grid-template-columns: 1fr;
   }
 
-  /* Timeline responsive */
   .timeline::before {
     left: 20px;
   }
@@ -1999,9 +1958,14 @@ hr {
     margin: 0;
   }
 
-  .contact-actions-row,
-  .contact-card-centered .social-links {
+  .contact-actions-row {
     justify-content: flex-start;
+  }
+
+  .contact-card-centered .social-links {
+    width: 100%;
+    justify-content: center;
+    padding-top: 4px;
   }
 
   .footer-links {
@@ -2014,7 +1978,6 @@ hr {
   .section-label { text-align: center !important; }
 }
 
-/* Mobile phones */
 @media (max-width: 480px) {
   .home, .about, .project, .services, .contact, .skills-section, .experience {
     margin: 80px auto;
@@ -2038,7 +2001,7 @@ hr {
   .service-carousel-images { height: 220px; }
 
   .contact-form input, .contact-form textarea {
-    font-size: 16px; /* Prevents iOS zoom */
+    font-size: 16px;
   }
 
   .mobile-menu-toggle {
@@ -2063,7 +2026,6 @@ hr {
   }
 }
 
-/* Extra small */
 @media (max-width: 360px) {
   .info-home h1 { font-size: 26px; }
   .typing-container { font-size: 18px; }
@@ -2075,7 +2037,6 @@ hr {
   }
 }
 
-/* ===== CUSTOM SCROLLBAR ===== */
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -2090,13 +2051,11 @@ hr {
   background: rgba(128, 128, 128, 0.55);
 }
 
-/* ===== SELECTION ===== */
 ::selection {
   background: var(--accent-primary);
   color: var(--accent-contrast);
 }
 
-/* ===== EMAIL COPIED TOAST ===== */
 .email-toast {
   position: fixed;
   left: 50%;
@@ -2121,7 +2080,6 @@ hr {
   transform: translate(-50%, 0);
 }
 
-/* ===== MINIMAL STRUCTURAL ADDITIONS (PRESERVING THEME) ===== */
 section {
   scroll-margin-top: 96px;
 }
@@ -2335,7 +2293,6 @@ section {
   }
 }
 
-/* ===== INK-SPREAD THEME TRANSITION ===== */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -2359,7 +2316,6 @@ section {
   transform: translateY(-4px);
 }
 
-/* ===== ASYMMETRIC EDITORIAL HERO & ANIMATED SWE VISUAL ===== */
 .home {
   margin: 96px auto 48px;
   padding: 0 40px;
@@ -2484,7 +2440,6 @@ section {
   98%, 100% { transform: translate(120px, 115px); opacity: 0; }
 }
 
-/* About Me + Education inside #about */
 .about-section-clean {
   margin: 52px auto;
   padding: 0 40px;
@@ -2598,7 +2553,6 @@ section {
   margin-top: 8px;
 }
 
-/* Interactive Technical Skills (Horizontal Track + Pop-up Motion + Hidden Scrollbar) */
 .skills-bento {
   display: flex;
   flex-wrap: nowrap;
@@ -2658,7 +2612,7 @@ section {
   color: var(--text-primary);
   padding: 8px 14px;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 500;
   cursor: default;
   opacity: 0;
@@ -2693,13 +2647,13 @@ section {
 
 .skill-chip i {
   color: var(--text-accent);
-  font-size: 15px;
+  font-size: 16px;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .skill-logo {
-  width: 17px;
-  height: 17px;
+  width: 19px;
+  height: 19px;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
@@ -2726,7 +2680,6 @@ section {
   transform: scale(1.22);
 }
 
-/* Shared Bottom < > Track Controls */
 .track-controls {
   display: flex;
   justify-content: center;
@@ -2764,7 +2717,6 @@ section {
   pointer-events: none;
 }
 
-/* Horizontal Scroll Featured Work (Desktop & Mobile, Hidden Scrollbar) */
 .projects-container {
   display: flex;
   flex-wrap: nowrap;
@@ -2815,7 +2767,6 @@ section {
   z-index: 1;
 }
 
-/* GitHub Repo Page Backdrop (Light Mode = Dark GitHub page, Dark Mode = Light GitHub page) */
 .more-gh-backdrop {
   position: absolute;
   inset: 0;
@@ -3013,7 +2964,6 @@ section {
   font-size: 13.5px;
 }
 
-/* One Section Per Viewport (Desktop, Tablet & Phone) */
 section {
   scroll-margin-top: 0;
 }
@@ -3080,7 +3030,6 @@ section {
   margin: 0 0 18px 0;
 }
 
-/* Centered, larger Contact section */
 .contact {
   max-width: 1100px;
   align-items: center;
@@ -3172,14 +3121,26 @@ section {
     justify-content: center;
   }
   .skills-section,
-  .project,
-  .experience {
+  .project {
     align-items: center;
   }
   .home,
   .about-section-clean,
+  .experience,
   .contact {
     align-items: flex-start;
+  }
+  .home {
+    padding: 70px 20px 28px;
+  }
+  .home .home-container {
+    gap: 1.35rem;
+  }
+  .home .swe-svg {
+    max-width: 180px;
+  }
+  .home .hhr {
+    padding-bottom: 18px;
   }
   .contact {
     min-height: calc(100dvh - 110px);
@@ -3211,6 +3172,7 @@ section {
   .edu-subheading,
   .info-home,
   .about-section-clean .section-heading,
+  .experience .section-heading,
   .contact .section-heading {
     text-align: left;
   }
@@ -3229,21 +3191,27 @@ section {
   }
   .hhr hr,
   .about-section-clean hr,
+  .experience hr,
   .contact hr {
     margin: 0 0 18px 0;
   }
   .skills-section hr,
-  .project hr,
-  .experience hr {
+  .project hr {
     margin: 0 auto 18px;
   }
-  .skills-bento {
+  .skills-bento,
+  .projects-container {
     align-items: flex-start;
+    width: 100%;
+    gap: 16px;
+    padding: 8px 0 10px;
   }
   .skills-bento .skill-group-card,
   .projects-container .project-card {
-    flex: 0 0 85vw;
-    max-width: 340px;
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
   .education-grid {
     grid-template-columns: 1fr;
@@ -3290,7 +3258,7 @@ section {
   color: var(--accent-contrast);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
   .draw-stroke,
   .screen-caret {
     animation: none;
@@ -3307,7 +3275,6 @@ section {
   }
 }
 
-/* ===== BRAND COLORS FOR CONNECT, FOOTER & TECH SKILLS (LIGHT & DARK SAFE) ===== */
 .follow ul a[href*="github"],
 .social-link[href*="github"],
 .footer-social a[href*="github"] {
@@ -3360,6 +3327,12 @@ section {
   align-items: center;
 }
 
+.follow ul li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .follow ul a,
 .footer-social a {
   display: inline-flex;
@@ -3368,8 +3341,34 @@ section {
   line-height: 1;
 }
 
+.follow ul a i,
+.social-link i,
+.footer-social a i {
+  display: block;
+  line-height: 1;
+}
+
 .follow ul a:hover,
 .footer-social a:hover {
   opacity: 0.85;
   transform: translateY(-2px);
+}
+
+.theme-ink-ripple {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+@media (max-width: 380px) {
+  .project-card-more .project-links .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .contact-actions-row .btn-email-primary,
+  .contact-actions-row .copy-email-btn {
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
 }

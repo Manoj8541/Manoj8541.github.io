@@ -1,9 +1,3 @@
-/* ==========================================
-   MANOJ H N PORTFOLIO — MAIN JAVASCRIPT
-   Three.js 3D • Theme • Navigation • Contact
-   ========================================== */
-
-// ===== THEME SYSTEM =====
 if (history.scrollRestoration) {
   history.scrollRestoration = 'manual';
 }
@@ -22,13 +16,42 @@ function setTheme(theme) {
 const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
 setTheme(savedTheme);
 
+function runFallbackInkSpread(x, y, endRadius, nextTheme) {
+  const ripple = document.createElement('div');
+  ripple.className = 'theme-ink-ripple';
+  ripple.style.background = nextTheme === 'dark' ? '#1C1613' : '#FAF6F0';
+  document.body.appendChild(ripple);
+
+  const anim = ripple.animate(
+    {
+      clipPath: [
+        `circle(12px at ${x}px ${y}px)`,
+        `circle(${endRadius}px at ${x}px ${y}px)`
+      ]
+    },
+    {
+      duration: 620,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      fill: 'forwards'
+    }
+  );
+
+  anim.onfinish = () => {
+    setTheme(nextTheme);
+    ripple.animate({ opacity: [1, 0] }, { duration: 180, fill: 'forwards' }).onfinish = () => {
+      ripple.remove();
+    };
+  };
+}
+
 if (themeToggle) {
   themeToggle.addEventListener('click', (e) => {
     const current = html.getAttribute('data-theme');
     const nextTheme = current === 'dark' ? 'light' : 'dark';
+    const isMobile = window.innerWidth <= 768;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!document.startViewTransition || prefersReducedMotion) {
+    if (!isMobile && (!document.startViewTransition || prefersReducedMotion)) {
       setTheme(nextTheme);
       return;
     }
@@ -41,27 +64,39 @@ if (themeToggle) {
       Math.max(y, window.innerHeight - y)
     );
 
+    if (!document.startViewTransition) {
+      runFallbackInkSpread(x, y, endRadius, nextTheme);
+      return;
+    }
+
     html.classList.add('theme-transitioning');
     const transition = document.startViewTransition(() => {
       setTheme(nextTheme);
     });
 
-    transition.ready.then(() => {
-      html.animate(
-        {
-          clipPath: [
-            `circle(12px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`
-          ],
-          opacity: [0.88, 1]
-        },
-        {
-          duration: 950,
-          easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
-          pseudoElement: '::view-transition-new(root)'
+    transition.ready
+      .then(() => {
+        html.animate(
+          {
+            clipPath: [
+              `circle(12px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ],
+            opacity: [0.88, 1]
+          },
+          {
+            duration: isMobile ? 750 : 950,
+            easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+            pseudoElement: '::view-transition-new(root)',
+            fill: 'both'
+          }
+        );
+      })
+      .catch(() => {
+        if (isMobile) {
+          runFallbackInkSpread(x, y, endRadius, nextTheme);
         }
-      );
-    });
+      });
 
     transition.finished.finally(() => {
       html.classList.remove('theme-transitioning');
@@ -76,13 +111,11 @@ if (themeToggle) {
   });
 }
 
-// ===== FOOTER YEAR =====
 const footerYear = document.getElementById('footer-year');
 if (footerYear) {
   footerYear.textContent = new Date().getFullYear();
 }
 
-// ===== NAVIGATION =====
 const navItems = document.querySelectorAll('.ul-list li');
 const sections = document.querySelectorAll('section');
 const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
@@ -138,7 +171,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ===== SCROLL HANDLING =====
 const backToTop = document.createElement('button');
 backToTop.innerHTML = '<i class="fa-solid fa-chevron-up" aria-hidden="true"></i>';
 backToTop.className = 'back-to-top';
@@ -175,11 +207,15 @@ window.addEventListener('scroll', () => {
   backToTop.style.display = window.scrollY > 500 ? 'flex' : 'none';
 }, { passive: true });
 
-// ===== SCROLL REVEAL =====
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('revealed');
+      if (window.innerWidth <= 768 && entry.target.classList.contains('skill-group-card')) {
+        document.querySelectorAll('#skills-track .skill-group-card').forEach(card => {
+          card.classList.add('revealed');
+        });
+      }
     }
   });
 }, {
@@ -191,7 +227,6 @@ document.querySelectorAll('.reveal-el').forEach(el => {
   revealObserver.observe(el);
 });
 
-// ===== ONE-TIME TYPING EFFECT =====
 (function initTypingText() {
   const targetText = 'Software Developer';
   const typingText = document.querySelector('.typing-text');
@@ -199,7 +234,7 @@ document.querySelectorAll('.reveal-el').forEach(el => {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!typingText) return;
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion && window.innerWidth > 768) {
     typingText.textContent = targetText;
     if (cursor) cursor.classList.add('cursor-done');
     return;
@@ -221,11 +256,10 @@ document.querySelectorAll('.reveal-el').forEach(el => {
   setTimeout(typeOnce, 250);
 })();
 
-// ===== THREE.JS DOTTED WAVE SURFACE =====
 (function initThreeBackground() {
   const container = document.getElementById('three-bg');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!container || typeof THREE === 'undefined' || prefersReducedMotion) return;
+  if (!container || typeof THREE === 'undefined' || (prefersReducedMotion && window.innerWidth > 768)) return;
 
   const SEPARATION = 120;
   const AMOUNTX = 50;
@@ -233,7 +267,11 @@ document.querySelectorAll('.reveal-el').forEach(el => {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 1, 10000);
-  camera.position.set(0, 400, 1400);
+  if (window.innerWidth <= 768) {
+    camera.position.set(0, 310, 1020);
+  } else {
+    camera.position.set(0, 400, 1400);
+  }
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -267,7 +305,7 @@ document.querySelectorAll('.reveal-el').forEach(el => {
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
   const material = new THREE.PointsMaterial({
-    size: 7.5,
+    size: window.innerWidth <= 768 ? 9 : 7.5,
     vertexColors: true,
     transparent: true,
     opacity: 0.85,
@@ -304,6 +342,13 @@ document.querySelectorAll('.reveal-el').forEach(el => {
 
   function handleResize() {
     camera.aspect = window.innerWidth / window.innerHeight;
+    if (window.innerWidth <= 768) {
+      camera.position.set(0, 310, 1020);
+      material.size = 9;
+    } else {
+      camera.position.set(0, 400, 1400);
+      material.size = 7.5;
+    }
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   }
@@ -332,7 +377,6 @@ document.querySelectorAll('.reveal-el').forEach(el => {
   };
 })();
 
-// ===== HORIZONTAL TRACK SCROLL CONTROLS (SKILLS & PROJECTS) =====
 function initHorizontalTrack(trackId, prevId, nextId) {
   const track = document.getElementById(trackId);
   const prevBtn = document.getElementById(prevId);
@@ -345,7 +389,14 @@ function initHorizontalTrack(trackId, prevId, nextId) {
     if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
   };
 
-  const scrollStep = () => Math.min(400, track.clientWidth * 0.85);
+  const scrollStep = () => {
+    if (window.innerWidth <= 768) {
+      const firstCard = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      return firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth;
+    }
+    return Math.min(400, track.clientWidth * 0.85);
+  };
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       track.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
@@ -365,7 +416,6 @@ function initHorizontalTrack(trackId, prevId, nextId) {
 initHorizontalTrack('skills-track', 'skills-prev', 'skills-next');
 initHorizontalTrack('projects-track', 'proj-prev', 'proj-next');
 
-// ===== EMAIL ACTION (ROLLING XOR DECODE-ONLY) =====
 const _contactSalt = [0x3D, 0x73, 0xA9, 0x5E];
 const _contactBytes = [80, 31, 209, 16, 3, 156, 223, 198, 244, 184, 98, 151, 166, 111, 34, 106, 129, 0, 12, 64, 116];
 

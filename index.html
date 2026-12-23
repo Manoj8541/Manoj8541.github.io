@@ -13,21 +13,17 @@
     content="Software Developer focused on full-stack web applications, cloud automation, and applied AI/ML projects.">
   <meta property="og:type" content="website">
 
-  <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="images/icon/favicon.svg">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- Three.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"
     referrerpolicy="no-referrer"></script>
 
@@ -35,7 +31,7 @@
 </head>
 
 <body>
-  <!-- Slow-Network Entrance Curtain (hidden on fast connections) -->
+
   <div id="loading-screen" class="loading-hidden" aria-hidden="true">
     <div class="loading-content">
       <h1 id="loader-name"></h1>
@@ -48,8 +44,7 @@
       <p id="loader-role"></p>
     </div>
   </div>
-  <script>
-    (function () {
+  <script>(function () {
       var el = document.getElementById('loading-screen');
       if (!el) return;
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,10 +112,8 @@
     })();
   </script>
 
-  <!-- 3D Background Container -->
   <div id="three-bg" aria-hidden="true"></div>
 
-  <!-- Header -->
   <header class="header-list">
     <div class="div-list">
       <button type="button" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"
@@ -155,7 +148,7 @@
           <a href="#contact">Contact</a>
         </li>
       </ul>
-      <!-- Theme Toggle -->
+
       <div class="theme-toggle" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle dark/light theme">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
         <i class="fa-solid fa-sun" aria-hidden="true"></i>
@@ -164,7 +157,6 @@
     </div>
   </header>
 
-  <!-- ===== HOME ===== -->
   <section class="home" id="home">
     <div class="home-container">
       <div class="home-section">
@@ -211,11 +203,10 @@
 
       <div class="hero-illustration" aria-hidden="true">
         <svg class="swe-svg" viewBox="12 12 236 174" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Minimalist open laptop screen -->
+
           <rect x="34" y="18" width="192" height="136" rx="12" fill="var(--bg-primary)" stroke="currentColor"
             stroke-width="2.1" stroke-linejoin="round" />
 
-          <!-- Flowing code strokes inside screen (synced with moving caret) -->
           <line class="draw-stroke stroke-1" x1="58" y1="50" x2="128" y2="50" stroke="var(--accent-primary)"
             stroke-width="2.5" stroke-linecap="round" />
           <line class="draw-stroke stroke-2" x1="58" y1="74" x2="182" y2="74" stroke="currentColor" stroke-width="2.2"
@@ -226,7 +217,6 @@
             stroke-width="2.2" stroke-opacity="0.85" stroke-linecap="round" />
           <rect class="screen-caret" x="0" y="0" width="2.8" height="14" rx="1" fill="var(--accent-primary)" />
 
-          <!-- Laptop base & subtle trackpad notch -->
           <path d="M16 156 H244 L228 175 C224 178, 220 179, 214 179 H46 C40 179, 36 178, 32 175 L16 156 Z"
             fill="var(--bg-primary)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
           <path d="M110 156 C112 162, 148 162, 150 156" stroke="currentColor" stroke-width="1.6"
@@ -236,7 +226,6 @@
     </div>
   </section>
 
-  <!-- ===== ABOUT & EDUCATION ===== -->
   <section id="about" class="about-section-clean">
     <h2 class="section-heading reveal-el">About <span class="gradient-text">Me</span></h2>
     <hr>
@@ -283,7 +272,6 @@
     </div>
   </section>
 
-  <!-- ===== SKILLS ===== -->
   <section id="skills" class="skills-section">
     <h2 class="section-heading reveal-el">Technical <span class="gradient-text">Skills</span></h2>
     <hr>
@@ -384,7 +372,6 @@
     </div>
   </section>
 
-  <!-- ===== PROJECTS ===== -->
   <section class="project" id="project">
     <h2 class="section-heading reveal-el">Featured <span class="gradient-text">Work</span></h2>
     <hr>
@@ -566,7 +553,6 @@
     </div>
   </section>
 
-  <!-- ===== EXPERIENCE ===== -->
   <section class="experience" id="experience">
     <h2 class="section-heading reveal-el">Work <span class="gradient-text">Journey</span></h2>
     <hr>
@@ -601,7 +587,6 @@
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
   <section class="contact" id="contact">
     <h2 class="section-heading reveal-el">Get in <span class="gradient-text">Touch</span></h2>
     <hr>
@@ -649,7 +634,6 @@
     </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-top">
