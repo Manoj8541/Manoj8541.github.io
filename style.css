@@ -3199,12 +3199,20 @@ section {
   .project hr {
     margin: 0 auto 18px;
   }
+  .skills-bento {
+    align-items: flex-start;
+  }
+  .projects-container {
+    align-items: stretch;
+  }
   .skills-bento,
   .projects-container {
-    align-items: flex-start;
     width: 100%;
     gap: 16px;
     padding: 8px 0 10px;
+  }
+  .projects-container .project-card-more {
+    min-height: 380px;
   }
   .skills-bento .skill-group-card,
   .projects-container .project-card {
